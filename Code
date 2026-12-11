@@ -1,29 +1,29 @@
 import random
-secret = random.randint(1,100)
 
-#Creating function which will check after guess. As guess will always be checked so its logical to make them single function
-def guess_check():
-	counter = 0 #counter outside the loop but inside the function
 
-	while True:
-		guess = int(input("Guess the number between 1 to 100: "))
+def play(secret=None, read=input, write=print):
+    secret = random.randint(1, 100) if secret is None else secret
+    attempts = 0
 
-		if 1<= guess <= 100: #Checking user guess logic
+    while True:
+        try:
+            guess = int(read("Guess the number between 1 to 100: "))
+        except ValueError:
+            write("Invalid input")
+            continue
 
-			if guess == secret:
-				print("You guessed the number")
-				counter += 1
-				break
+        if not 1 <= guess <= 100:
+            write("Invalid input")
+            continue
 
-			elif guess < secret:
-				print("The guess is smaller")
-				counter += 1
+        attempts += 1
+        if guess == secret:
+            write("You guessed the number")
+            write(attempts)
+            return attempts
 
-			elif guess > secret:
-				print("The guess is greater")
-				counter += 1
-		else:
-			print("Invalid input")
-	print(counter) #printing counter at last as it has been calculated above
+        write("The guess is smaller" if guess < secret else "The guess is greater")
 
-guess_check()
+
+if __name__ == "__main__":
+    play()
